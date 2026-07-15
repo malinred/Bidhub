@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+wal_logs/
+flask_session/
+.DS_Store

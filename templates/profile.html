@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile - BidHub</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="../static/styles.css"/>
+  <script>
+
+    function editOn(){
+      window.location.href = "{{ url_for('profile', edit=True) }}"
+    }
+    function editOff(){
+      window.location.href="{{ url_for('profile', edit=False) }}"
+    }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">
+      <i class="fas fa-gavel"></i> BidHub
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('buyer') }}">
+        <i class="fas fa-shopping-cart"></i> Buyer
+      </a>
+      <a href="{{ url_for('seller') }}">
+        <i class="fas fa-plus-circle"></i> Seller
+      </a>
+      <a href="{{ url_for('profile', edit=False) }}" class="active">
+        <i class="fas fa-user"></i> Profile
+      </a>
+    </div>
+    <div class="user-info">
+      <span id="navUsername">Welcome, {{ user['name'] }}!</span>
+      <a href="/" class="logout-btn" >
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-header">
+      <h1><i class="fas fa-user"></i> My Profile</h1>
+      <p>Manage your account and track your auction activity</p>
+    </div>
+
+    <div class="profile-container">
+      <!-- User Details Section -->
+      <div class="profile-section">
+        <div class="section-header">
+          <h2><i class="fas fa-user-circle"></i> User Details</h2>
+          <button class="edit-btn" onclick="editOn()">
+            <i class="fas fa-edit"></i> Edit Profile
+          </button>
+        </div>
+        {% if edit == 'False' %}
+        <div class="user-details" id="userDetails">
+          <div class="detail-row">
+            <label>Username:</label>
+            <span id="displayUsername">{{ user['name'] }}</span>
+          </div>
+          <div class="detail-row">
+            <label>Email:</label>
+            <span id="displayEmail">{{ user['email'] }}</span>
+          </div>
+          <div class="detail-row">
+            <label>Phone:</label>
+            <span id="displayPhone">{{ user['phone'] }}</span>
+          </div>
+          <div class="detail-row">
+            <label>Address:</label>
+            <span id="displayAddress">{{ user['address'] }}</span>
+          </div>
+        </div>
+        {% endif %}
+        
+        <!-- Edit Form (Hidden by default) -->
+        {% if edit == 'True' %}
+        <form class="edit-form" id="editForm" method="post" action="{{ url_for('updateProfile') }}">
+          <div class="form-group">
+            <label>Username:</label>
+            <input type="text" id="editUsername" name="username" value="{{ user['name'] }}">
+          </div>
+          <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="editEmail" name="email" value="{{ user['email'] }}">
+          </div>
+          <div class="form-group">
+            <label>Phone:</label>
+            <input type="tel" id="editPhone" name="phone" value="{{ user['phone_no'] }}">
+          </div>
+          <div class="form-group">
+            <label>Address:</label>
+            <input type="text" id="editAddress" name="address" value="{{ user['address'] }}"></input>
+          </div>
+          <div class="form-actions">
+            <input type="submit" class="save-btn" value="Save Changes" style="width: 50%;">
+            </input>
+            <button class="cancel-btn" style="width: 50%;" onclick="editOff()" type="button">
+              <i class="fas fa-times"></i> Cancel
+            </button>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+
+      <!-- Won Items Section -->
+      <div class="profile-section">
+        <div class="section-header">
+          <h2><i class="fas fa-trophy"></i> Won Items</h2>
+        </div>
+        <div class="won-items-grid">
+          {% for item in user.owned_products %}
+          <div class="won-item">
+            <div class="won-image">
+              <i class="fas fa-laptop" style="font-size: 2em; color: var(--primary-color);"></i>
+            </div>
+            <div class="won-info">
+              <h4>{{ item.title }} - {{ item.condition }}</h4>
+              <div class="won-details">
+                <span class="winning-bid">Won for: ₹{{ item.price }}</span>
+                <span class="won-date">Won on: {{ item.history[0].time }}</span>
+              </div>
+            </div>
+            <div class="won-status">
+              <span class="status-badge completed">
+                <i class="fas fa-check-circle"></i> Completed
+              </span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Account Statistics -->
+      <div class="profile-section">
+        <div class="section-header">
+          <h2><i class="fas fa-chart-bar"></i> Account Statistics</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-gavel"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="statBids">{{ user.num_of_bids }}</h3>
+              <p>Total Bids Placed</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="statWon">{{ len(user.owned_products) }}</h3>
+              <p>Auctions Won</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="statSpent">₹{{ user.total_spent }}</h3>
+              <p>Total Spent</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Increase Bid Modal -->
+  <div id="increaseBidModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-arrow-up"></i> Increase Your Bid</h2>
+        <button class="close-modal" onclick="closeIncreaseBidModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="bid-product-info">
+          <h3 id="increaseBidProductName">Product Name</h3>
+          <div class="current-bid-info">
+            <div class="bid-comparison">
+              <div class="bid-amount your-current">
+                <span>Your Current Bid:</span>
+                <strong id="yourCurrentBid">$0.00</strong>
+              </div>
+              <div class="bid-amount current-highest">
+                <span>Current Highest Bid:</span>
+                <strong id="currentHighestBid">$0.00</strong>
+              </div>
+            </div>
+            <div class="bid-difference">
+              <span>You need to bid at least:</span>
+              <strong id="minRequiredBid">$0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="bids-history">
+          <h4><i class="fas fa-history"></i> Recent Bid Activity</h4>
+          <div class="bids-list" id="increaseBidBidsList">
+            <!-- Bid history will be populated here -->
+          </div>
+        </div>
+
+        <div class="bid-form">
+          <div class="form-group">
+            <label for="newBidAmount">Your New Bid Amount ($)</label>
+            <input 
+              type="number" 
+              id="newBidAmount" 
+              step="5.00" 
+              min="0" 
+              placeholder="Enter your new bid amount"
+            >
+            <div class="bid-help">
+              <small>Minimum bid increase: $5.00</small>
+              <small>Recommended bid: $<span id="recommendedBid">0.00</span></small>
+            </div>
+          </div>
+          
+          <div class="bid-summary">
+            <div class="summary-item">
+              <span>Your New Bid:</span>
+              <span id="summaryNewBid">$0.00</span>
+            </div>
+            <div class="summary-item">
+              <span>Service Fee (5%):</span>
+              <span id="summaryNewFee">$0.00</span>
+            </div>
+            <div class="summary-item total">
+              <span>Total Amount:</span>
+              <span id="summaryNewTotal">$0.00</span>
+            </div>
+          </div>
+
+          <div class="bid-warning" id="bidWarning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Your bid must be higher than the current highest bid</span>
+          </div>
+
+          <div class="bid-terms">
+            <label class="checkbox-option">
+              <input type="checkbox" id="increaseBidAgreeTerms">
+              <span>I confirm I want to increase my bid and understand this is a binding offer</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeIncreaseBidModal()">Cancel</button>
+        <button class="btn-confirm" id="confirmIncreaseBidBtn" onclick="placeIncreasedBid()">Place Increased Bid</button>
+      </div>
+    </div>
+  </div> 
+</body>
+</html>

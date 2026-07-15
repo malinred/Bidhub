@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buyer Dashboard - BidHub</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="../static/styles.css"/>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">
+      <i class="fas fa-gavel"></i> BidHub
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('buyer') }}" class="active">
+        <i class="fas fa-shopping-cart"></i> Buyer
+      </a>
+      <a href="{{ url_for('seller') }}">
+        <i class="fas fa-plus-circle"></i> Seller
+      </a>
+      <a href="{{ url_for('profile', edit=False) }}">
+        <i class="fas fa-user"></i> Profile
+      </a>
+    </div>
+    <div class="user-info">
+      <span>Welcome, {{ name }}!</span>
+      <a href="/" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-header">
+      <h1><i class="fas fa-shopping-cart"></i> Current Auctions</h1>
+      <p>Discover amazing deals and place your bids on the latest items. Items are sorted from newest to oldest.</p>
+    </div>
+
+    <!-- === PRODUCT DISPLAY SECTION === -->
+    <div class="products-grid">
+      {% for product, time_left in zip(products, time_lefts) %}
+        <div class="product-card">
+          <div class="product-image">
+            <img src="data:image/png;base64,{{ product.image_base64 }}" style="height: 100%;">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">{{ product.title }}</h3>
+            <p class="product-description">
+              {{ product.description }}
+            </p>
+            <div class="product-meta">
+              <span class="current-bid">₹{{ product.price }}</span>
+              <span class="time-left">{{ time_left }}</span>
+            </div>
+            <a href="{{ url_for('modal', product_id=product.product_id) }}" class="bid-button" style="text-decoration: none;">
+              <i class="fas fa-gavel"></i> Place Bid
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+  </div>
+
+  <script>   
+    
+    // Event listeners for real-time updates
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // Close modal when clicking outside
+      document.getElementById('bidModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeBidModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

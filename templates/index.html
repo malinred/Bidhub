@@ -1,0 +1,164 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BidHub - Online Auction Platform</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="../static/styles.css"/>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">
+      <i class="fas fa-gavel"></i> BidHub
+    </a>
+    <div class="nav-links">
+      <a href="/" class="active">
+        <i class="fas fa-home"></i> Home
+      </a>
+    </div>
+    <div class="auth-buttons">
+      <a href="/login" class="btn btn-outline">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+      <a href="/signup" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Sign Up
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Welcome to BidHub</h1>
+      <p>
+        Your premier destination for online auctions. Discover amazing deals,
+        bid on unique items, and sell your treasures in our secure marketplace.
+      </p>
+      <div class="hero-buttons">
+        <a href="/signup" class="btn btn-secondary">
+          <i class="fas fa-rocket"></i> Get Started
+        </a>
+        <a href="#features" class="btn btn-outline" style="color:white;border-color:white;">
+          <i class="fas fa-info-circle"></i> Learn More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <h2>Why Choose BidHub?</h2>
+      <div class="features-grid">
+        <!-- feature cards -->
+         <div class="feature-card">
+        <!-- feature cards -->
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure Transactions</h3>
+          <p>All transactions are protected with bank-level security and buyer protection guarantees.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3>Real-time Bidding</h3>
+          <p>Experience the thrill of live auctions with real-time updates and instant notifications.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Trusted Community</h3>
+          <p>Join thousands of verified buyers and sellers in our trusted auction marketplace.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile Friendly</h3>
+          <p>Bid on the go with our responsive design that works perfectly on all devices.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3>Easy to Use</h3>
+          <p>Simple listing process and intuitive bidding interface makes trading effortless.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Global Reach</h3>
+          <p>Connect with buyers and sellers worldwide and discover unique items from everywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to Start Bidding?</h2>
+      <p>Join BidHub today and discover amazing deals or start selling your own items.</p>
+      <a href="/signup" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Join BidHub Now
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-gavel"></i> BidHub
+          </div>
+          <p>Your trusted online auction platform for buying and selling unique items.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="{{ url_for('buyer') }}">Browse Auctions</a></li>
+            <li><a href="{{ url_for('seller') }}">Sell Items</a></li>
+            <li><a href="{{ url_for('profile', edit=False) }}">My Account</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Safety Guidelines</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BidHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
